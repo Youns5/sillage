@@ -1,74 +1,76 @@
 <h1 align="center">▌sillage</h1>
-<p align="center"><em>the trail your files leave behind - read it before someone else does.</em></p>
+<p align="center"><em>Le sillage que vos fichiers laissent derrière eux : lisez-le avant que quelqu'un d'autre ne le fasse.</em></p>
 <p align="center">
   <a href="https://github.com/Youns5/sillage/actions/workflows/ci.yml"><img alt="ci" src="https://github.com/Youns5/sillage/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="python" src="https://img.shields.io/badge/python-3.9%2B-informational">
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20dependencies-0-success">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-blue">
-  <a href="README.fr.md">🇫🇷 Français</a>
 </p>
 
 ---
 
-**Sillage** is a *defensive* OSINT tool. It opens your documents and photos the way a patient stranger would,
-and tells you what they could deduce from them - **before** you publish, attach or upload them.
+**Sillage** est un outil OSINT **défensif**. Il examine vos documents et vos photos comme le ferait un inconnu
+patient, puis indique ce qu'on pourrait en déduire — **avant** que vous ne les publiiez, les joigniez ou les
+téléversiez.
 
-Most metadata tools print fields. Sillage prints **conclusions**:
+La plupart des outils de métadonnées affichent des champs. Sillage affiche des **conclusions** :
 
-> `cmoreau` (account name found in a template path) + `Camille Moreau` (author) ⇒ *the company logins follow
-> "first initial + last name"* ⇒ **every colleague with a public name now has a guessable account.**
+> `cmoreau` (identifiant trouvé dans le chemin d'un modèle) + `Camille Moreau` (auteur) ⇒ *les identifiants
+> de l'entreprise suivent « initiale du prénom + nom »* ⇒ **tout collègue dont le nom est public est désormais
+> associé à un identifiant devinable.**
 
-It also **pivots across files**: the same camera serial in two "anonymous" photos, the same person in five
-documents - one shared identifier links them all.
+Il **croise aussi les fichiers** : le même numéro de série d'appareil dans deux photos « anonymes », la même
+personne dans cinq documents — un seul identifiant commun suffit à les relier.
 
 ```
 {excerpt}
   ...
 ```
-<sub>Real output from `sillage demo`. All people, hosts and tokens in the samples are fictional.</sub>
+<sub>Sortie réelle de `sillage demo`. Toutes les personnes, tous les hôtes et tous les jetons des exemples sont fictifs.</sub>
 
-## Install & run
+## Installation et utilisation
 
 ```bash
 git clone https://github.com/Youns5/sillage && cd sillage
-python -m pip install -e .          # no runtime dependencies
+python -m pip install -e .          # aucune dépendance d'exécution
 
-sillage demo                        # generate fictional files and analyse them
-sillage scan ./press-kit            # files or folders, recursive
-sillage scan report.pdf -f json     # text | json | md
-sillage scrub contract.docx         # -> contract.clean.docx, re-scanned, remaining leaks listed
+sillage demo                        # génère des fichiers fictifs et les analyse
+sillage scan ./dossier-presse       # fichiers ou dossiers, récursif
+sillage scan rapport.pdf -f json    # text | json | md
+sillage scrub contrat.docx          # -> contrat.clean.docx, réanalyse, fuites restantes listées
 ```
 
-## Web version
+## Version Web
 
-`web/` is a static site (landing page + analyzer) that runs **entirely in the browser**: no upload, no build step.
-Open `web/index.html` directly, or `make web` and visit <http://localhost:8000>. It deploys to GitHub Pages
-through `.github/workflows/pages.yml` (Settings → Pages → Source: *GitHub Actions*).
+Le dossier `web/` contient un site statique (page d'accueil + analyseur) qui fonctionne **entièrement dans
+le navigateur** : aucun téléversement, aucune étape de compilation. Ouvrez `web/index.html` directement, ou
+exécutez `make web` puis consultez <http://localhost:8000>. Il est déployé sur GitHub Pages via
+`.github/workflows/pages.yml` (Paramètres → Pages → Source : *GitHub Actions*).
 
-## Repository layout
+## Organisation du dépôt
 
 ```
-src/sillage/      Python package (extractors, inference, scrub, CLI)
-tests/            unittest suite (no dependencies)
-web/              landing page, analyzer, css/, js/, icons
+src/sillage/      paquet Python (extracteurs, inférence, nettoyage, interface CLI)
+tests/            suite unittest (sans dépendances)
+web/              page d'accueil, analyseur, css/, js/, icônes
 docs/             THREAT_MODEL.md, ARCHITECTURE.md
-.github/          CI, Pages deploy, Dependabot, issue/PR templates
-action.yml        GitHub Action          .pre-commit-hooks.yaml   pre-commit hook
+.github/          CI, déploiement Pages, Dependabot, modèles d'issues et de PR
+action.yml        GitHub Action          .pre-commit-hooks.yaml   hook pre-commit
 ```
 
-## What it reads
+## Ce qu'il lit
 
-| Format | Layers inspected |
+| Format | Couches examinées |
 |---|---|
-| **DOCX / XLSX / PPTX** (+ macro, template variants) | core & app properties, custom properties, tracked-change and comment authors, external relationships (templates, links), body text for paths / shares / IPs / secrets |
-| **PDF** | Info dictionary, XMP packet, timezone from dates, **incremental-update detection** (earlier versions may survive in the file) |
-| **JPEG** | hand-written EXIF/TIFF reader: GPS, device, owner, serials, offsets, UserComment, XPAuthor; XMP |
+| **DOCX / XLSX / PPTX** (ainsi que les variantes à macros ou modèles) | propriétés principales et applicatives, propriétés personnalisées, auteurs des modifications suivies et des commentaires, relations externes (modèles, liens), texte du corps à la recherche de chemins, de partages, d'IP ou de secrets |
+| **PDF** | dictionnaire Info, paquet XMP, fuseau horaire déduit des dates, **détection des mises à jour incrémentales** (des versions antérieures peuvent subsister dans le fichier) |
+| **JPEG** | lecteur EXIF/TIFF écrit à la main : GPS, appareil, propriétaire, numéros de série, décalages, UserComment, XPAuthor ; XMP |
 
-Free-text detectors: Windows/macOS/Linux home paths (→ account names), UNC shares, RFC 1918 addresses,
-internal host suffixes, e-mail addresses, credentials in URLs, secret query parameters, AWS / GitHub tokens,
-PEM headers. **Secrets are masked at the source and never printed.**
+Détecteurs de texte libre : chemins personnels Windows/macOS/Linux (→ noms de compte), partages UNC, adresses
+RFC 1918, suffixes d'hôtes internes, adresses e-mail, identifiants dans les URL, paramètres de requête secrets,
+jetons AWS/GitHub et en-têtes PEM. **Les secrets sont masqués à la source et ne sont jamais affichés.**
 
-## Use it as a guard
+## Utiliser Sillage comme garde-fou
 
 ```yaml
 # .github/workflows/leaks.yml
@@ -84,43 +86,46 @@ PEM headers. **Secrets are masked at the source and never printed.**
   hooks: [{ id: sillage }]
 ```
 
-Exit codes: `0` ok · `1` a finding reached `--fail-on` · `2` error or unreadable input.
+Codes de sortie : `0` aucune alerte · `1` une découverte atteint `--fail-on` · `2` erreur ou entrée illisible.
 
-## Scoring
+## Notation
 
-Each file gets an *exposure* score from 0 to 100 (`clean` → `faint trace` → `readable` → `loud` → `open book`).
-Weights are 30 / 12 / 4 for high / medium / low, with **diminishing returns per kind** - ten authors are not
-ten times worse than one. The score is a triage aid, not a verdict.
+Chaque fichier reçoit un score d'exposition de 0 à 100 (`clean` → `faint trace` → `readable` → `loud` → `open book`,
+respectivement « propre », « trace faible », « lisible », « voyant » et « livre ouvert »). Les pondérations sont
+de 30 / 12 / 4 pour les découvertes haute / moyenne / faible, avec des **rendements décroissants par catégorie** :
+dix auteurs ne valent pas dix fois plus qu'un seul. Ce score aide au tri, il ne constitue pas un verdict.
 
-## Why it is built this way
+## Pourquoi il est conçu ainsi
 
-- **Zero dependencies.** A tool that audits trust should be auditable in an afternoon.
-- **Parsers written for hostile input.** Regex extraction instead of an entity-expanding XML parser, archive
-  member/size limits against zip bombs, bounded EXIF and PDF-string readers, and a test that feeds every
-  truncation of a JPEG to the parser (it must report, never raise).
-- **Honest scrubbing.** `scrub` blanks identity fields, resets ZIP entry timestamps, strips EXIF/XMP, then
-  **re-analyses its own output** and lists what remains. PDFs are deliberately refused.
-- **No network, no execution, no telemetry.**
+- **Zéro dépendance.** Un outil chargé d'auditer la confiance doit pouvoir être audité en une après-midi.
+- **Analyseurs conçus pour des entrées hostiles.** Extraction par expressions régulières plutôt que parseur XML
+  avec expansion d'entités, limites sur les membres et la taille des archives pour contrer les bombes ZIP,
+  lecteurs EXIF et chaînes PDF bornés, et test donnant au parseur chaque troncature possible d'un JPEG
+  (il doit signaler une erreur sans jamais générer d'exception).
+- **Nettoyage honnête.** `scrub` efface les champs d'identité, réinitialise les horodatages des entrées ZIP,
+  retire les données EXIF/XMP, puis **réanalyse sa propre sortie** et liste ce qui subsiste. Les PDF sont
+  volontairement refusés.
+- **Aucun réseau, aucune exécution de code, aucune télémétrie.**
 
-Details and limits: [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
+Détails et limites : [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md).
 
-## Ethics
+## Éthique
 
-Sillage looks at files **you own or are authorised to assess**. It deliberately does not search the web,
-resolve identities or query third-party services. Contributions that turn it into a tool for targeting
-individuals will be declined (see [CONTRIBUTING](CONTRIBUTING.md)).
+Sillage examine les fichiers **dont vous êtes propriétaire ou que vous êtes autorisé à évaluer**. Il ne recherche
+volontairement rien sur le Web, ne résout aucune identité et n'interroge aucun service tiers. Toute contribution
+destinée à transformer l'outil en moyen de ciblage d'individus sera refusée (voir [CONTRIBUTING](CONTRIBUTING.md)).
 
-## Roadmap
+## Feuille de route
 
-- [ ] SARIF output for GitHub code scanning
-- [ ] PNG (`tEXt`, `eXIf`), ODF, MP4 atoms
-- [ ] `--baseline` file to accept known findings in CI
-- [ ] Cross-run diff: "what did this release leak that the last one did not?"
+- [ ] Sortie SARIF pour l'analyse de code GitHub
+- [ ] PNG (`tEXt`, `eXIf`), ODF, blocs MP4
+- [ ] Fichier `--baseline` pour accepter les découvertes déjà connues en CI
+- [ ] Différentiel entre exécutions : « quelles nouvelles fuites cette version révèle-t-elle par rapport à la précédente ? »
 
-## Development
+## Développement
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-MIT licensed.
+Sous licence MIT.
