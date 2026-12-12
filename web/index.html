@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0e0c"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<title>sillage — ce que vos fichiers disent avant vous</title>
+<meta name="description" content="Voyez ce que vos documents et photos révèlent sur vous avant de les publier. 100 % local, open source, zéro dépendance.">
+<meta property="og:title" content="sillage — le sillage de vos fichiers"><meta property="og:description" content="Lisez vos propres fichiers comme le ferait un adversaire.">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/landing.css"></head><body>
+<header class="nav"><div><a class="logo" href="index.html"><b>▌</b>sillage</a><a href="#trouve">trouve</a><a href="#marche">marche</a><a href="#local">local</a><a href="#install">installer</a><a href="https://github.com/Youns5/sillage">github</a><a class="btn" href="app.html">analyser un fichier</a></div></header>
+
+<section class="hero">
+<svg class="wake" viewBox="0 0 600 600" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 120C120 60 180 180 300 120S480 60 600 120"/><path d="M0 200C120 140 180 260 300 200S480 140 600 200" opacity=".8"/><path d="M0 280C120 220 180 340 300 280S480 220 600 280" opacity=".6"/><path d="M0 360C120 300 180 420 300 360S480 300 600 360" opacity=".4"/><path d="M0 440C120 380 180 500 300 440S480 380 600 440" opacity=".25"/><path d="M0 520C120 460 180 580 300 520S480 460 600 520" opacity=".12"/></svg>
+<div class="w"><div>
+<p class="eyebrow"><i>●</i> osint défensif · open source · zéro dépendance</p>
+<h1>Vos fichiers parlent. <em>Écoutez-les d'abord.</em></h1>
+<p class="lead">Sillage lit vos documents et vos photos comme le ferait un inconnu patient, puis vous dit ce qu'il pourrait en déduire. Avant que vous ne les publiiez.</p>
+<div class="cta"><a class="btn" href="app.html">Analyser un fichier</a><a class="btn ghost" href="#install">Installer la CLI</a></div></div>
+<div class="scan" aria-label="exemple d'analyse">
+<div class="scan-hd mono"><b>contrat_fournisseur.docx</b><span>DOCX · 48 Ko</span></div>
+<div class="r"><span class="sev" style="--c:var(--hi)">ÉLEVÉ</span><span class="lab">Compte système</span><span class="val mono">cmoreau</span></div>
+<div class="r"><span class="sev" style="--c:var(--med)">MOYEN</span><span class="lab">Auteur</span><span class="val mono">Camille Moreau</span></div>
+<div class="r"><span class="sev" style="--c:var(--hi)">ÉLEVÉ</span><span class="lab">Partage réseau</span><span class="val mono">\\FS-PAR02\Direction</span></div>
+<div class="c"><small>conclusion</small>« cmoreau » suit le modèle initiale du prénom + nom : tout collègue dont le nom est public a un identifiant devinable.</div>
+<div class="g"><span class="bar" style="--c:var(--hi)"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i><i></i><i></i></span><b>62/100</b><span class="m">bavard</span></div>
+</div></div></section>
+
+<section class="s" id="trouve"><div class="w"><p class="k">/ ce qu'il trouve</p><h2>Des conclusions, pas une liste de champs.</h2>
+<div class="list">
+<div><i>01</i><b>Identités</b><span>Auteurs, relecteurs, propriétaire de l'appareil : la chaîne de personnes derrière un fichier.</span></div>
+<div><i>02</i><b>Comptes</b><span>Un chemin local trahit un identifiant. L'outil en déduit la convention de nommage de toute l'entreprise.</span></div>
+<div><i>03</i><b>Infrastructure</b><span>Partages réseau, noms d'hôtes internes, IP privées : le réseau dessiné sans jamais le toucher.</span></div>
+<div><i>04</i><b>Lieux et temps</b><span>GPS des photos, décalage d'horloge, durée entre création et dernière sauvegarde.</span></div>
+<div><i>05</i><b>Corrélations</b><span>Un même numéro de série ou un même nom relie des fichiers « anonymes ».</span></div>
+<div><i>06</i><b>Historique et secrets</b><span>Révisions suivies, anciennes versions de PDF, jetons et clés en clair. Toujours masqués à l'affichage.</span></div>
+</div>
+<p class="m" style="margin-top:22px">Formats : DOCX · XLSX · PPTX · PDF · JPEG</p></div></section>
+
+<section class="s" id="marche"><div class="w"><p class="k">/ comment ça marche</p><h2>Trois gestes.</h2>
+<div class="three">
+<div><i>01</i><h3>Déposer</h3><p>Un ou plusieurs fichiers. Plusieurs d'un coup pour trouver les liens entre eux.</p></div>
+<div><i>02</i><h3>Lire</h3><p>Chaque fuite est classée faible, moyenne ou élevée, avec un score d'exposition de 0 à 100.</p></div>
+<div><i>03</i><h3>Nettoyer</h3><p>Une copie purgée est générée, ré-analysée, et ce qui reste est listé sans rien cacher.</p></div>
+</div></div></section>
+
+<section class="s" id="local"><div class="w"><p class="k">/ local et vérifiable</p><h2>Rien ne sort de chez vous.</h2>
+<div class="facts"><div><b>0</b><span>requête réseau. L'analyse tourne dans votre navigateur.</span></div><div><b>0</b><span>dépendance. Le code se relit en une après-midi.</span></div><div><b>0</b><span>télémétrie. Aucune statistique, aucun compte.</span></div>
+<p class="l">Les lecteurs de fichiers sont écrits pour résister aux fichiers piégés : limites de taille contre les zip bombs, lecteurs bornés, aucune exécution de code.</p></div></div></section>
+
+<section class="s" id="install"><div class="w"><p class="k">/ installer</p><h2>Aussi en ligne de commande, en CI et en pre-commit.</h2>
+<div class="two"><div><h3>terminal</h3><pre class="code"><span class="p">$</span> git clone https://github.com/Youns5/sillage
+<span class="p">$</span> cd sillage &amp;&amp; python -m pip install -e .
+<span class="p">$</span> sillage demo
+<span class="p">$</span> sillage scan ./dossier-presse --fail-on high
+<span class="p">$</span> sillage scrub contrat.docx
+<span class="d"># -&gt; contrat.clean.docx</span></pre></div>
+<div><h3>github action</h3><pre class="code">- uses: Youns5/sillage@v0.1.0
+  with:
+    path: docs/
+    fail-on: high</pre><p>Codes de sortie : <code>0</code> ok · <code>1</code> seuil atteint · <code>2</code> erreur.</p></div></div></div></section>
+
+<footer class="f2"><div class="w"><span>MIT · analysez uniquement des fichiers qui vous appartiennent ou que vous êtes autorisé à évaluer.</span><a href="https://github.com/Youns5/sillage">GitHub</a><a href="https://github.com/Youns5/sillage/blob/main/docs/THREAT_MODEL.md">Modèle de menace</a></div></footer>
+</body></html>

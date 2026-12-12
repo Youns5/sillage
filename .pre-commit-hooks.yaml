@@ -1,0 +1,6 @@
+- id: sillage
+  name: sillage (metadata leak guard)
+  description: Block commits that add documents or photos leaking identities, paths, locations or secrets.
+  entry: sillage scan --fail-on high --no-color
+  language: python
+  types_or: [docx, xlsx, pptx, pdf, jpeg]

@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1116"><link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest">
+<title>Analyseur · sillage</title><meta name="description" content="Déposez documents et photos : voyez ce qu'ils révèlent sur vous. 100 % local, rien n'est envoyé.">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<header class="nav"><div><a class="logo" href="index.html"><b>▌</b>sillage</a><a href="index.html#trouve">trouve</a><a href="index.html#install">installer</a><a href="https://github.com/Youns5/sillage">github</a></div></header>
+<main>
+<h1><b>▌</b>analyseur</h1>
+<p class="tag">Le sillage de vos fichiers : lisez-le avant que quelqu'un d'autre ne le fasse.</p>
+<div id="drop" tabindex="0"><b>Déposez vos fichiers ici</b> ou cliquez pour les choisir<small>DOCX · XLSX · PPTX · PDF · JPEG — plusieurs à la fois pour détecter les liens entre eux</small></div>
+<input id="inp" type="file" multiple hidden accept=".docx,.docm,.xlsx,.xlsm,.pptx,.pptm,.pdf,.jpg,.jpeg">
+<div class="priv">🔒 100 % local : les fichiers sont lus dans votre navigateur et ne sont jamais envoyés.</div>
+<div id="out"></div>
+<footer>Outil défensif : n'analysez que des fichiers qui vous appartiennent ou que vous êtes autorisé à évaluer. L'absence de résultat ne prouve pas l'absence de fuite. · <a href="https://github.com/Youns5/sillage">Code source</a></footer>
+</main>
+<script src="js/core.js"></script><script src="js/zip.js"></script><script src="js/patterns.js"></script><script src="js/extractors.js"></script><script src="js/inference.js"></script><script src="js/scrub.js"></script><script src="js/ui.js"></script>
+</body></html>
